@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Saad — E-commerce Operations Manager & Marketplace Growth Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0B0B0D;
+      --bg-elevated: #0E0E11;
+      --bg-card: #191919;
+      --text-primary: #FAF8F5;
+      --text-secondary: #A2A2A3;
+      --accent: #FF5A1F;
+      --accent-soft: #FF8A3D;
+      --border-hairline: rgba(250, 248, 245, 0.1);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent); color: var(--bg-primary); }
+
+    h1, h2, h3, .font-display { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 32px; } }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0B0D; }
+    ::-webkit-scrollbar-thumb { background: #2A2A2E; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* Floating Glassmorphic Pill Navbar */
+    .nav-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 18px 16px 0;
+      pointer-events: none;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(25, 25, 25, 0.58);
+      border: 1px solid rgba(250, 248, 245, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      transition: all 0.45s var(--ease-editorial);
+    }
+
+    .navbar.scrolled {
+      max-width: 880px;
+      padding: 8px 14px;
+      background: rgba(11, 11, 13, 0.84);
+      border-color: rgba(250, 248, 245, 0.16);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72), 0 0 30px rgba(255, 90, 31, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF5A1F, #FF8A3D);
+      color: #0B0B0D;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(255, 90, 31, 0.45);
+    }
+
+    .brand-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; }
+    @media (max-width: 520px) { .brand-name { display: none; } }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (min-width: 860px) { .nav-links { display: flex; } }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-primary);
+      background: rgba(250, 248, 245, 0.1);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-orange {
+      background: var(--accent);
+      color: #0B0B0D;
+      padding: 13px 26px;
+      box-shadow: 0 0 30px rgba(255, 90, 31, 0.35);
+    }
+    .btn-orange:hover {
+      background: #ff6e3a;
+      box-shadow: 0 0 40px rgba(255, 90, 31, 0.55);
+    }
+
+    .btn-nav-cta {
+      padding: 8px 16px;
+      font-size: 12px;
+    }
+
+    .btn-ghost {
+      background: rgba(25, 25, 25, 0.72);
+      color: var(--text-primary);
+      border: 1px solid rgba(250, 248, 245, 0.18);
+      padding: 13px 26px;
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover { border-color: rgba(255, 90, 31, 0.65); background: #191919; }
+
+    .mobile-toggle {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: rgba(25, 25, 25, 0.85);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    @media (min-width: 860px) { .mobile-toggle { display: none; } }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 78px;
+      left: 16px;
+      right: 16px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 1px solid rgba(250, 248, 245, 0.14);
+      border-radius: 24px;
+      padding: 16px;
+      backdrop-filter: blur(20px);
+      z-index: 49;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+    }
+    .mobile-drawer a:hover { background: rgba(250, 248, 245, 0.06); }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 112px 0 84px;
+      overflow: hidden;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(250, 248, 245, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(250, 248, 245, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, black 32%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 32%, transparent 78%);
+    }
+
+    .ambient-glow-top {
+      position: absolute;
+      top: -160px;
+      right: -120px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 90, 31, 0.22), transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    .ambient-glow-bottom {
+      position: absolute;
+      bottom: -80px;
+      left: -140px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 90, 31, 0.1), transparent 70%);
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.2fr 0.9fr; gap: 36px; }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 248, 245, 0.12);
+      background: rgba(25, 25, 25, 0.8);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulseGlow 2.2s infinite ease-in-out;
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.5rem, 6vw, 4.65rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .line-mask { display: block; overflow: hidden; }
+    .line-inner {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+      animation: slideUpReveal 0.85s var(--ease-editorial) forwards;
+    }
+    .line-delay-1 { animation-delay: 0.12s; }
+    .line-delay-2 { animation-delay: 0.24s; color: #D4D4D8; }
+    .line-delay-3 {
+      animation-delay: 0.36s;
+      background: linear-gradient(90deg, #FF5A1F, #FF8A3D);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 24px;
+      max-width: 560px;
+      color: var(--text-secondary);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Interactive 3D Hero Visual */
+    .hero-3d-stage {
+      position: relative;
+      height: 400px;
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .orbit-ring-outer {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1px dashed rgba(250, 248, 245, 0.12);
+      animation: spinSlow 36s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit-ring-inner {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 90, 31, 0.25);
+      animation: spinReverse 22s linear infinite;
+      pointer-events: none;
+    }
+
+    .orbit-ring-inner::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    .core-3d {
+      position: relative;
+      width: 280px;
+      height: 250px;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+    }
+
+    .core-back-plane {
+      position: absolute;
+      inset: 12px;
+      border-radius: 28px;
+      border: 1px solid rgba(250, 248, 245, 0.12);
+      background: linear-gradient(135deg, #25252A, #131316);
+      transform: translateZ(-35px) rotate(-8deg);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .core-glass {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      border: 1px solid rgba(250, 248, 245, 0.18);
+      background: linear-gradient(145deg, rgba(32, 32, 37, 0.9), rgba(14, 14, 17, 0.94));
+      backdrop-filter: blur(18px);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateZ(24px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .core-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      height: 82px;
+      padding: 6px 4px;
+    }
+
+    .core-bar {
+      flex: 1;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(to top, rgba(250, 248, 245, 0.12), rgba(250, 248, 245, 0.34));
+      animation: barPulse 3.2s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    .core-bar.accent {
+      background: linear-gradient(to top, rgba(255, 90, 31, 0.55), #FF8A3D);
+      box-shadow: 0 0 18px rgba(255, 90, 31, 0.4);
+    }
+
+    .core-float-badge {
+      position: absolute;
+      right: -14px;
+      bottom: -18px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(25, 25, 25, 0.95);
+      border: 1px solid rgba(250, 248, 245, 0.2);
+      transform: translateZ(60px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+
+    .orbit-chip {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(25, 25, 25, 0.9);
+      border: 1px solid rgba(250, 248, 245, 0.14);
+      font-size: 11px;
+      animation: floatY 4.2s ease-in-out infinite;
+    }
+    @media (max-width: 520px) { .orbit-chip { display: none; } }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .scroll-arrow { color: var(--accent); animation: floatY 1.8s ease-in-out infinite; }
+
+    /* Sections */
+    section.band {
+      padding: 96px 0;
+      border-top: 1px solid rgba(250, 248, 245, 0.08);
+      position: relative;
+    }
+    section.band.alt { background: var(--bg-elevated); }
+
+    .section-head { max-width: 720px; margin-bottom: 52px; }
+    .eyebrow-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .eyebrow-idx { color: var(--accent); font-size: 12px; font-weight: 600; }
+    .eyebrow-line { width: 32px; height: 1px; background: rgba(255, 90, 31, 0.55); }
+    .eyebrow-text { color: var(--text-secondary); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; }
+    .section-title { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
+    .section-desc { margin-top: 14px; color: var(--text-secondary); font-size: 16px; }
+
+    /* Grids & Cards */
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+    @media (min-width: 960px) { .about-grid { grid-template-columns: 1.25fr 0.85fr; } }
+
+    .card {
+      background: rgba(25, 25, 25, 0.78);
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      padding: 26px;
+      transition: transform 0.35s var(--ease-editorial), border-color 0.3s ease, background 0.3s ease;
+    }
+    .card:hover { border-color: rgba(255, 90, 31, 0.5); transform: translateY(-4px); }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 820px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .mp-code {
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 42px;
+      border-radius: 12px;
+      background: #0B0B0D;
+      border: 1px solid rgba(250, 248, 245, 0.12);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(11, 11, 13, 0.85);
+      border: 1px solid rgba(250, 248, 245, 0.12);
+      font-size: 12px;
+      color: rgba(250, 248, 245, 0.9);
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .tag-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Timeline */
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 22px; padding-left: 36px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), rgba(250, 248, 245, 0.15), transparent);
+    }
+    .timeline-item { position: relative; }
+    .timeline-dot {
+      position: absolute;
+      left: -36px;
+      top: 28px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0B0B0D;
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 14px rgba(255, 90, 31, 0.5);
+    }
+    .timeline-dot::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Case Study Visual Frame */
+    .case-featured { grid-column: 1 / -1; display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 960px) { .case-featured { grid-template-columns: 0.95fr 1.15fr; } }
+
+    .case-visual {
+      height: 210px;
+      border-radius: 18px;
+      border: 1px solid rgba(250, 248, 245, 0.1);
+      background: radial-gradient(circle at 80% 20%, rgba(255, 90, 31, 0.22), transparent 60%), linear-gradient(135deg, #232328, #0B0B0D);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Resume Banner */
+    .resume-box {
+      border-radius: 32px;
+      border: 1px solid rgba(255, 90, 31, 0.32);
+      background: radial-gradient(circle at top right, rgba(255, 90, 31, 0.16), transparent 55%), linear-gradient(135deg, #191919, #0B0B0D);
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    /* Form */
+    .input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 248, 245, 0.14);
+      background: #0B0B0D;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .input:focus { outline: none; border-color: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #141417;
+      border: 1px solid rgba(250, 248, 245, 0.16);
+      border-radius: 28px;
+      padding: 32px;
+      position: relative;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes slideUpReveal {
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+    @keyframes barPulse {
+      0%, 100% { transform: scaleY(0.84); }
+      50% { transform: scaleY(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .line-inner, .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glassmorphism Pill Navbar -->
+  <header class="nav-wrapper">
+    <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+      <a href="#hero" class="brand">
+        <span class="brand-badge">MS</span>
+        <span class="brand-name">Muhammad Saad</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#marketplaces">Marketplaces</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#resume">Resume</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#contact" class="btn-pill btn-orange btn-nav-cta">Let's Talk ↗</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#about">About <span>↗</span></a>
+    <a href="#marketplaces">Marketplaces <span>↗</span></a>
+    <a href="#experience">Experience <span>↗</span></a>
+    <a href="#skills">Skills <span>↗</span></a>
+    <a href="#work">Work <span>↗</span></a>
+    <a href="#resume">Resume <span>↗</span></a>
+    <a href="#contact">Contact <span>↗</span></a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="bg-grid"></div>
+      <div class="ambient-glow-top"></div>
+      <div class="ambient-glow-bottom"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill font-mono">
+              <span class="dot-live"></span>
+              <span>E-commerce Operations Manager &amp; Marketplace Growth Specialist</span>
+            </div>
+
+            <h1 class="hero-h1">
+              <span class="line-mask"><span class="line-inner line-delay-1">Muhammad Saad</span></span>
+              <span class="line-mask"><span class="line-inner line-delay-2">Scaling Multi-</span></span>
+              <span class="line-mask"><span class="line-inner line-delay-3">Marketplace Ops.</span></span>
+            </h1>
+
+            <p class="hero-sub">
+              End-to-end marketplace governance, catalog engineering, account health stewardship, and cross-functional operations across global digital storefronts.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#work" class="btn-pill btn-orange magnetic">View My Work ↗</a>
+              <a href="#contact" class="btn-pill btn-ghost magnetic">Contact Me</a>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Visual -->
+          <div class="hero-3d-stage" id="hero3dStage" aria-hidden="true">
+            <div class="orbit-ring-outer"></div>
+            <div class="orbit-ring-inner"></div>
+
+            <div class="core-3d" id="core3d">
+              <div class="core-back-plane"></div>
+              <div class="core-glass">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div class="font-mono" style="font-size:10px; color:#A2A2A3; text-transform:uppercase; letter-spacing:0.14em;">Commerce Core</div>
+                    <div style="font-size:13px; font-weight:600;">Multi-Channel Ops</div>
+                  </div>
+                  <span style="font-size:10px; padding:4px 10px; border-radius:999px; background:rgba(255,90,31,0.16); color:#FF5A1F; font-weight:600;">● 9 Channels</span>
+                </div>
+
+                <div class="core-bars">
+                  <div class="core-bar" style="height:38%; animation-delay:0s;"></div>
+                  <div class="core-bar" style="height:56%; animation-delay:0.2s;"></div>
+                  <div class="core-bar" style="height:48%; animation-delay:0.4s;"></div>
+                  <div class="core-bar" style="height:72%; animation-delay:0.6s;"></div>
+                  <div class="core-bar" style="height:64%; animation-delay:0.8s;"></div>
+                  <div class="core-bar accent" style="height:88%; animation-delay:1s;"></div>
+                  <div class="core-bar accent" style="height:98%; animation-delay:1.2s;"></div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; border-top:1px solid rgba(250,248,245,0.1); padding-top:10px; font-size:11px; color:#A2A2A3;">
+                  <span><strong style="color:#FF5A1F;">●</strong> Catalog</span>
+                  <span><strong style="color:#FF5A1F;">●</strong> Health</span>
+                  <span><strong style="color:#FF5A1F;">●</strong> Growth</span>
+                </div>
+              </div>
+
+              <div class="core-float-badge">
+                <div class="font-mono" style="font-size:9px; color:#A2A2A3; text-transform:uppercase;">Workflow Engine</div>
+                <div style="font-size:12px; font-weight:600;">Ops · SEO · Leadership</div>
+              </div>
+            </div>
+
+            <div class="orbit-chip font-mono" style="left:2%; top:14%;"><span style="color:#FF5A1F;">●</span> AMZ</div>
+            <div class="orbit-chip font-mono" style="right:4%; top:12%; animation-delay:0.6s;"><span style="color:#FF5A1F;">●</span> WMT</div>
+            <div class="orbit-chip font-mono" style="right:2%; bottom:18%; animation-delay:1.2s;"><span style="color:#FF5A1F;">●</span> SHP</div>
+            <div class="orbit-chip font-mono" style="left:4%; bottom:16%; animation-delay:1.8s;"><span style="color:#FF5A1F;">●</span> TIK</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator font-mono">
+        <span>Scroll</span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- 01. ABOUT ME -->
+    <section class="band" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow-row font-mono">
+            <span class="eyebrow-idx">01</span><span class="eyebrow-line"></span><span class="eyebrow-text">About Me</span>
+          </div>
+          <h2 class="section-title">Operational Rigor Meets Marketplace Velocity.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="reveal" style="display:flex; flex-direction:column; gap:20px;">
+            <p style="font-size:21px; font-weight:500; line-height:1.5;">
+              [PLACEHOLDER: Add your 2–3 sentence executive summary describing your background in multi-marketplace operations, team leadership, and operational scale.]
+            </p>
+            <p style="color:var(--text-secondary);">
+              [PLACEHOLDER: Paragraph 1 — Preserve your existing bio text here: e.g., how you approach marketplace governance, SOP creation, inventory/order workflows, and cross-channel expansion.]
+            </p>
+            <p style="color:var(--text-secondary);">
+              [PLACEHOLDER: Paragraph 2 — Preserve your existing approach to data-driven listing optimization, account health protection, and mentoring e-commerce operations teams.]
+            </p>
+          </div>
+
+          <div class="reveal" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="font-size:18px;">Operational Precision</h3>
+                <span class="font-mono" style="color:var(--accent); font-size:12px;">01</span>
+              </div>
+              <p style="margin-top:8px; font-size:13px; color:var(--text-secondary);">Standardized fulfillment, catalog compliance, and SLA governance across fragmented channels.</p>
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="font-size:18px;">Marketplace Growth</h3>
+                <span class="font-mono" style="color:var(--accent); font-size:12px;">02</span>
+              </div>
+              <p style="margin-top:8px; font-size:13px; color:var(--text-secondary);">Search visibility, conversion architecture, merchandising, and channel-specific expansion.</p>
+            </div>
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="font-size:18px;">Team Leadership</h3>
+                <span class="font-mono" style="color:var(--accent); font-size:12px;">03</span>
+              </div>
+              <p style="margin-top:8px; font-size:13px; color:var(--text-secondary);">Structured workflows, KPI scorecards, and cross-functional coordination for marketplace teams.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. MARKETPLACE EXPERTISE -->
+    <section class="band alt" id="marketplaces">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow-row font-mono">
+            <span class="eyebrow-idx">02</span><span class="eyebrow-line"></span><span class="eyebrow-text">Marketplace Expertise</span>
+          </div>
+          <h2 class="section-title">Nine Channels. One Cohesive Operating Standard.</h2>
+          <p class="section-desc">Tailored execution across global enterprise marketplaces, social commerce ecosystems, regional leaders, and D2C storefronts.</p>
+        </div>
+
+        <div class="grid-3" id="marketplaceGrid"></div>
+      </div>
+    </section>
+
+    <!-- 03. PROFESSIONAL EXPERIENCE -->
+    <section class="band" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow-row font-mono">
+            <span class="eyebrow-idx">03</span><span class="eyebrow-line"></span><span class="eyebrow-text">Professional Experience</span>
+          </div>
+          <h2 class="section-title">Career Trajectory &amp; Operational Ownership.</h2>
+          <p class="section-desc">Placeholder structure ready for your verified employment history.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+                <div>
+                  <div class="font-mono" style="font-size:11px; color:var(--accent); text-transform:uppercase;">[PLACEHOLDER: Company Name]</div>
+                  <h3 style="font-size:22px; margin-top:4px;">[PLACEHOLDER: Current / Most Recent Role Title]</h3>
+                </div>
+                <span class="tag-pill font-mono">[PLACEHOLDER: Start Date – Present]</span>
+              </div>
+              <p style="margin-top:14px; color:var(--text-secondary); font-size:14px;">[PLACEHOLDER: Insert verified summary of your responsibilities managing multi-marketplace operations and team workflows.]</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="card">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+                <div>
+                  <div class="font-mono" style="font-size:11px; color:var(--accent); text-transform:uppercase;">[PLACEHOLDER: Previous Company Name]</div>
+                  <h3 style="font-size:22px; margin-top:4px;">[PLACEHOLDER: Previous Role Title]</h3>
+                </div>
+                <span class="tag-pill font-mono">[PLACEHOLDER: Start Date – End Date]</span>
+              </div>
+              <p style="margin-top:14px; color:var(--text-secondary); font-size:14px;">[PLACEHOLDER: Insert verified description of your previous role from your existing portfolio or resume.]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. SKILLS -->
+    <section class="band alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow-row font-mono">
+            <span class="eyebrow-idx">04</span><span class="eyebrow-line"></span><span class="eyebrow-text">Core Capabilities</span>
+          </div>
+          <h2 class="section-title">Systems, Analytics &amp; Operational Stack.</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card reveal">
+            <h3 style="font-size:20px; padding-bottom:14px; border-bottom:1px solid var(--border-hairline);">Marketplace Operations</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
+              <span class="tag-pill">Multi-Channel Governance</span>
+              <span class="tag-pill">Account Health &amp; Appeals</span>
+              <span class="tag-pill">Inventory &amp; Feed Sync</span>
+              <span class="tag-pill">Fulfillment SLA Management</span>
+              <span class="tag-pill">SOP Documentation</span>
+            </div>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:20px; padding-bottom:14px; border-bottom:1px solid var(--border-hairline);">Catalog &amp; Listing Growth</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
+              <span class="tag-pill">Marketplace SEO</span>
+              <span class="tag-pill">Title &amp; Attribute Optimization</span>
+              <span class="tag-pill">A+ / Rich Media Structuring</span>
+              <span class="tag-pill">Buy-Box Monitoring</span>
+              <span class="tag-pill">Suppression Troubleshooting</span>
+            </div>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:20px; padding-bottom:14px; border-bottom:1px solid var(--border-hairline);">Performance &amp; Analytics</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
+              <span class="tag-pill">Store KPI &amp; Margin Analysis</span>
+              <span class="tag-pill">Conversion Diagnostics</span>
+              <span class="tag-pill">Return Root-Cause Audits</span>
+              <span class="tag-pill">Channel Velocity Reporting</span>
+            </div>
+          </div>
+          <div class="card reveal">
+            <h3 style="font-size:20px; padding-bottom:14px; border-bottom:1px solid var(--border-hairline);">Leadership &amp; Systems</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
+              <span class="tag-pill">Team Supervision</span>
+              <span class="tag-pill">Specialist Onboarding</span>
+              <span class="tag-pill">KPI Scorecards</span>
+              <span class="tag-pill">Escalation Mitigation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. PORTFOLIO CASE STUDIES -->
+    <section class="band" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow-row font-mono">
+            <span class="eyebrow-idx">05</span><span class="eyebrow-line"></span><span class="eyebrow-text">Portfolio Case Studies</span>
+          </div>
+          <h2 class="section-title">Operations, Optimization &amp; Leadership in Practice.</h2>
+          <p class="section-desc">Click “Inspect Case Study” on any card to open the interactive dossier modal.</p>
+        </div>
+
+        <div class="grid-2" id="caseStudyGrid"></div>
+      </div>
+    </section>
+
+    <!-- 06. ACHIEVEMENTS & STATISTICS + 07. RESUME DOWNLOAD -->
+    <section class="band alt" id="stats">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow-row font-mono">
+            <span class="eyebrow-idx">06</span><span class="eyebrow-line"></span><span class="eyebrow-text">Achievements &amp; Statistics</span>
+          </div>
+          <h2 class="section-title">Measurable Operational Footprint.</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="card reveal">
+            <div class="font-display" style="font-size:44px; font-weight:800;" data-counter="9">0</div>
+            <div style="font-weight:600; font-size:14px; margin-top:6px;">Core Marketplaces Operated</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:6px;">Amazon, eBay, Walmart, Etsy, Poshmark, TikTok Shop, Shopify, Daraz, FB Marketplace</div>
+          </div>
+          <div class="card reveal">
+            <div class="font-display" style="font-size:40px; font-weight:800; color:var(--accent);">[XX+]</div>
+            <div style="font-weight:600; font-size:14px; margin-top:6px;">Years Experience</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:6px;">[PLACEHOLDER: Insert verified years]</div>
+          </div>
+          <div class="card reveal">
+            <div class="font-display" style="font-size:40px; font-weight:800; color:var(--accent);">[XX+]</div>
+            <div style="font-weight:600; font-size:14px; margin-top:6px;">Stores Managed</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:6px;">[PLACEHOLDER: Insert verified store count]</div>
+          </div>
+          <div class="card reveal">
+            <div class="font-display" style="font-size:40px; font-weight:800; color:var(--accent);">[X,XXX+]</div>
+            <div style="font-weight:600; font-size:14px; margin-top:6px;">Catalog SKUs Optimized</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:6px;">[PLACEHOLDER: Insert verified catalog count]</div>
+          </div>
+        </div>
+
+        <div id="resume" class="resume-box reveal" style="margin-top:64px;">
+          <div style="max-width:620px;">
+            <div class="font-mono" style="font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:0.15em;">07 // Curriculum Vitae</div>
+            <h2 style="font-size:clamp(1.7rem, 3vw, 2.4rem); margin-top:8px;">Download Muhammad Saad's Full Resume.</h2>
+            <p style="margin-top:10px; color:var(--text-secondary); font-size:14px;">Link your verified PDF resume URL to enable instant one-click download.</p>
+          </div>
+          <button class="btn-pill btn-orange magnetic" onclick="alert('Link your verified PDF resume URL in the code to enable live download.')">
+            Download Resume (PDF) ↓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. CONTACT -->
+    <section class="band" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow-row font-mono">
+            <span class="eyebrow-idx">08</span><span class="eyebrow-line"></span><span class="eyebrow-text">Contact</span>
+          </div>
+          <h2 class="section-title">Ready to Scale Your Marketplace Operations?</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="reveal" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card">
+              <div class="font-mono" style="font-size:11px; color:var(--accent); text-transform:uppercase;">Availability</div>
+              <p style="margin-top:8px; font-size:14px;">[PLACEHOLDER: Open to Senior E-commerce Operations &amp; Marketplace Leadership Roles]</p>
+            </div>
+            <div class="card" style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+              <div><strong style="color:var(--accent);">Email:</strong> [PLACEHOLDER: your.email@domain.com]</div>
+              <div><strong style="color:var(--accent);">Location:</strong> [PLACEHOLDER: City, Country]</div>
+              <div><strong style="color:var(--accent);">LinkedIn:</strong> [PLACEHOLDER: linkedin.com/in/your-profile]</div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <form id="contactForm" style="display:flex; flex-direction:column; gap:14px;">
+              <div class="grid-2" style="gap:14px;">
+                <input class="input" type="text" required placeholder="Your Name" />
+                <input class="input" type="email" required placeholder="Email Address" />
+              </div>
+              <input class="input" type="text" placeholder="Primary Marketplace / Operational Focus" />
+              <textarea class="input" rows="4" required placeholder="Tell Muhammad Saad about your marketplace goals..."></textarea>
+              <div>
+                <button type="submit" class="btn-pill btn-orange magnetic">Send Message ↗</button>
+              </div>
+              <p id="formFeedback" style="display:none; font-size:13px; color:var(--accent);">✓ Inquiry prepared! Connect a form endpoint (e.g., Formspree/Resend) for live email delivery.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--border-hairline); padding:28px 0; font-size:12px; color:var(--text-secondary);">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+      <span>© 2026 Muhammad Saad. All rights reserved.</span>
+      <span class="font-mono">E-commerce Operations Manager &amp; Marketplace Growth Specialist</span>
+    </div>
+  </footer>
+
+  <!-- Case Study Dossier Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button id="closeModal" aria-label="Close modal" style="position:absolute; right:22px; top:22px; width:36px; height:36px; border-radius:50%; border:1px solid var(--border-hairline); background:#191919; color:#FAF8F5; cursor:pointer;">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const MARKETPLACES = [
+      { name: "Amazon", code: "AMZ", cat: "Global Enterprise", points: ["Seller Central & Catalog Ops", "Account Health & Compliance", "Listing & A+ Optimization"] },
+      { name: "eBay", code: "EBY", cat: "High-Velocity Retail", points: ["Multi-SKU Inventory Sync", "Seller Metrics & Policy Ops", "Promoted Listing Structure"] },
+      { name: "Walmart", code: "WMT", cat: "Omnichannel Retail", points: ["Catalog Onboarding & WFS", "Listing Quality Score Ops", "Fulfillment SLA Governance"] },
+      { name: "Etsy", code: "ETS", cat: "Curated Commerce", points: ["Tag & Search Relevance", "Shop Operations & Policy", "Merchandising & Bundling"] },
+      { name: "Poshmark", code: "PSH", cat: "Social Resale", points: ["High-Turnover Merchandising", "Inventory Velocity", "Order Dispatch Workflows"] },
+      { name: "TikTok Shop", code: "TIK", cat: "Social & Live Commerce", points: ["Shop Governance & Setup", "Creator-Ready Catalog Ops", "Fulfillment Compliance"] },
+      { name: "Shopify", code: "SHP", cat: "D2C Flagship", points: ["Storefront Operations", "App Stack & Feed Sync", "Conversion & Checkout UX"] },
+      { name: "Daraz", code: "DRZ", cat: "South Asia Leader", points: ["Campaign & Flash Sale Ops", "Seller Score Management", "Regional Logistics Sync"] },
+      { name: "Facebook Marketplace", code: "FBM", cat: "Local & Meta Commerce", points: ["Catalog Feed Management", "Customer Response Workflows", "Multi-Channel Lead Capture"] }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        pillar: "Marketplace Operations",
+        title: "Multi-Channel Operations & Fulfillment Architecture",
+        client: "[PLACEHOLDER: Brand / Store Name]",
+        platforms: ["Amazon", "Walmart", "eBay", "Shopify"],
+        summary: "[PLACEHOLDER: Describe a real operational project unifying inventory, order routing, and SLA compliance across marketplaces.]",
+        challenge: "[PLACEHOLDER: Fragmented SKU data, overselling, or manual order routing bottleneck.]",
+        outcome: "[PLACEHOLDER: Insert verified SLA compliance or defect reduction metric]"
+      },
+      {
+        pillar: "Listing Optimization",
+        title: "Catalog Architecture & Search Visibility Overhaul",
+        client: "[PLACEHOLDER: Brand / Category Name]",
+        platforms: ["Amazon", "Etsy", "TikTok Shop"],
+        summary: "[PLACEHOLDER: Describe a real listing optimization initiative covering keyword indexing, taxonomy cleanup, and conversion copy.]",
+        challenge: "[PLACEHOLDER: Suppressed listings, weak search relevance, or inconsistent variation families.]",
+        outcome: "[PLACEHOLDER: Insert verified CTR, ranking, or conversion improvement]"
+      },
+      {
+        pillar: "Account Management",
+        title: "Account Health Governance & Compliance Recovery",
+        client: "[PLACEHOLDER: Seller Account Type]",
+        platforms: ["Amazon", "Walmart", "Daraz"],
+        summary: "[PLACEHOLDER: Describe an account health stewardship project—protecting seller metrics and resolving policy flags.]",
+        challenge: "[PLACEHOLDER: Verified ODR, late-shipment, or catalog policy notice challenge.]",
+        outcome: "[PLACEHOLDER: Insert verified account health or reinstatement outcome]"
+      },
+      {
+        pillar: "Store Performance Analysis",
+        title: "SKU Profitability & Channel Performance Diagnostics",
+        client: "[PLACEHOLDER: Multi-SKU Portfolio]",
+        platforms: ["Shopify", "Amazon", "Facebook Marketplace"],
+        summary: "[PLACEHOLDER: Describe a store performance audit identifying top-margin SKUs, return drivers, and pricing levers.]",
+        challenge: "[PLACEHOLDER: Lack of SKU-level profitability visibility across channel fees and returns.]",
+        outcome: "[PLACEHOLDER: Insert verified margin or return-rate impact]"
+      },
+      {
+        pillar: "Team Leadership",
+        title: "E-commerce Operations Team Scaling & SOP Playbooks",
+        client: "[PLACEHOLDER: Internal Operations Team]",
+        platforms: ["Poshmark", "eBay", "TikTok Shop", "Daraz"],
+        summary: "[PLACEHOLDER: Describe how you structured, trained, and led a marketplace operations team with clear KPIs and QA.]",
+        challenge: "[PLACEHOLDER: Cross-channel onboarding gaps and inconsistent execution standards.]",
+        outcome: "[PLACEHOLDER: Insert verified team throughput or QA outcome]"
+      }
+    ];
+
+    // Render 9 Marketplaces
+    const mpGrid = document.getElementById("marketplaceGrid");
+    mpGrid.innerHTML = MARKETPLACES.map(mp => `
+      <article class="card reveal">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="mp-code font-mono">${mp.code}</span>
+          <span style="color:var(--text-secondary);">↗</span>
+        </div>
+        <h3 style="font-size:22px; margin-top:18px;">${mp.name}</h3>
+        <div class="font-mono" style="font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-top:4px;">${mp.cat}</div>
+        <ul style="list-style:none; margin-top:18px; padding-top:14px; border-top:1px solid var(--border-hairline); display:flex; flex-direction:column; gap:7px; font-size:12px;">
+          ${mp.points.map(p => `<li><span style="color:var(--accent);">●</span> ${p}</li>`).join("")}
+        </ul>
+      </article>
+    `).join("");
+
+    // Render Case Studies
+    const csGrid = document.getElementById("caseStudyGrid");
+    csGrid.innerHTML = CASE_STUDIES.map((cs, idx) => `
+      <article class="card reveal ${idx === 0 ? "case-featured" : ""}">
+        <div class="case-visual">
+          <div style="display:flex; justify-content:space-between; font-size:10px;" class="font-mono">
+            <span style="color:var(--accent);">${cs.pillar.toUpperCase()}</span>
+            <span style="color:var(--text-secondary);">0${idx + 1}</span>
+          </div>
+          <div>
+            <div class="font-mono" style="font-size:11px; color:var(--text-secondary);">[PLACEHOLDER: Case Study Cover Visual]</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+              ${cs.platforms.map(p => `<span class="tag-pill" style="padding:3px 10px; font-size:10px;">${p}</span>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="font-mono" style="font-size:11px; color:var(--accent); text-transform:uppercase;">${cs.pillar}</span>
+          <h3 style="font-size:24px; margin-top:8px;">${cs.title}</h3>
+          <div class="font-mono" style="font-size:12px; color:var(--text-secondary); margin-top:4px;">${cs.client}</div>
+          <p style="margin-top:12px; font-size:14px; color:var(--text-secondary);">${cs.summary}</p>
+          <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-hairline); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+            <span style="font-size:12px; color:#E4E4E7;">${cs.outcome}</span>
+            <button class="btn-pill btn-ghost" style="padding:8px 16px; font-size:12px;" onclick="openModal(${idx})">Inspect Case Study ↗</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    // Modal Logic
+    const modal = document.getElementById("caseModal");
+    const modalContent = document.getElementById("modalContent");
+    window.openModal = (idx) => {
+      const cs = CASE_STUDIES[idx];
+      modalContent.innerHTML = `
+        <span class="font-mono" style="font-size:11px; color:var(--accent); text-transform:uppercase;">${cs.pillar}</span>
+        <h3 style="font-size:26px; margin-top:8px; padding-right:36px;">${cs.title}</h3>
+        <div class="font-mono" style="font-size:12px; color:var(--text-secondary); margin-top:4px;">${cs.client}</div>
+        <div style="margin-top:20px; padding:16px; border-radius:16px; background:#0B0B0D; border:1px solid var(--border-hairline);">
+          <div class="font-mono" style="font-size:10px; color:var(--text-secondary); text-transform:uppercase;">Challenge</div>
+          <p style="margin-top:6px; font-size:14px;">${cs.challenge}</p>
+        </div>
+        <div style="margin-top:16px; padding:16px; border-radius:16px; background:rgba(255,90,31,0.1); border:1px solid rgba(255,90,31,0.3);">
+          <div class="font-mono" style="font-size:10px; color:var(--accent); text-transform:uppercase;">Outcome Slot</div>
+          <p style="margin-top:6px; font-size:14px; font-weight:500;">${cs.outcome}</p>
+        </div>
+      `;
+      modal.classList.add("open");
+    };
+    document.getElementById("closeModal").onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
+
+    // Navbar scroll refinement & active section
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 48);
+    });
+
+    // Mobile drawer
+    const drawer = document.getElementById("mobileDrawer");
+    document.getElementById("mobileToggle").onclick = () => drawer.classList.toggle("open");
+    drawer.querySelectorAll("a").forEach(a => a.onclick = () => drawer.classList.remove("open"));
+
+    // Interactive 3D Hero Tilt
+    const stage = document.getElementById("hero3dStage");
+    const core = document.getElementById("core3d");
+    stage.addEventListener("mousemove", (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      core.style.transform = `rotateY(${x * 24}deg) rotateX(${-y * 24}deg)`;
+    });
+    stage.addEventListener("mouseleave", () => { core.style.transform = "rotateY(0deg) rotateX(0deg)"; });
+
+    // Magnetic Buttons
+    document.querySelectorAll(".magnetic").forEach(btn => {
+      btn.addEventListener("mousemove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      btn.addEventListener("mouseleave", () => { btn.style.transform = "translate(0, 0)"; });
+    });
+
+    // Scroll Reveal & Animated Counter
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          const counter = entry.target.querySelector("[data-counter]");
+          if (counter && !counter.dataset.done) {
+            counter.dataset.done = "1";
+            const target = Number(counter.dataset.counter);
+            let current = 0;
+            const step = setInterval(() => {
+              current++;
+              counter.textContent = current;
+              if (current >= target) clearInterval(step);
+            }, 90);
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Contact form feedback
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("formFeedback").style.display = "block";
+    });
+  </script>
+</body>
+</html>
