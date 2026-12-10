@@ -104,17 +104,23 @@
     }
 
     .brand-badge {
-      width: 32px;
-      height: 32px;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #FF5A1F, #FF8A3D);
-      color: #0B0B0D;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 12px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 18px rgba(255, 90, 31, 0.45);
+      overflow: hidden;
+      display: block;
+      border: 1.5px solid rgba(255, 110, 38, 0.95);
+      background: #191919;
+      box-shadow: 0 0 18px rgba(255, 90, 31, 0.35);
+    }
+    .brand-badge img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      border-radius: inherit;
     }
 
     .brand-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; }
@@ -691,7 +697,7 @@
   <header class="nav-wrapper">
     <nav class="navbar" id="navbar" aria-label="Primary Navigation">
       <a href="#hero" class="brand">
-        <span class="brand-badge">MS</span>
+        <span class="brand-badge"><img src="/saad-profile.webp" alt="Muhammad Saad" /></span>
         <span class="brand-name">Muhammad Saad</span>
       </a>
       <ul class="nav-links" id="navLinks">
