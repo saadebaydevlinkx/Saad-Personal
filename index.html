@@ -704,7 +704,6 @@
         <li><a href="#about">About</a></li>
         <li><a href="#marketplaces">Marketplaces</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#resume">Resume</a></li>
       </ul>
@@ -719,7 +718,6 @@
     <a href="#about">About <span>↗</span></a>
     <a href="#marketplaces">Marketplaces <span>↗</span></a>
     <a href="#experience">Experience <span>↗</span></a>
-    <a href="#skills">Skills <span>↗</span></a>
     <a href="#work">Work <span>↗</span></a>
     <a href="#resume">Resume <span>↗</span></a>
     <a href="#contact">Contact <span>↗</span></a>
@@ -928,59 +926,6 @@
       </div>
     </section>
 
-    <!-- 04. SKILLS -->
-    <section class="band alt" id="skills">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow-row font-mono">
-            <span class="eyebrow-idx">04</span><span class="eyebrow-line"></span><span class="eyebrow-text">Core Capabilities</span>
-          </div>
-          <h2 class="section-title">Systems, Analytics &amp; Operational Stack.</h2>
-        </div>
-
-        <div class="grid-2">
-          <div class="card reveal">
-            <h3 style="font-size:20px; padding-bottom:14px; border-bottom:1px solid var(--border-hairline);">Marketplace Operations</h3>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
-              <span class="tag-pill">Multi-Channel Governance</span>
-              <span class="tag-pill">Account Health &amp; Appeals</span>
-              <span class="tag-pill">Inventory &amp; Feed Sync</span>
-              <span class="tag-pill">Fulfillment SLA Management</span>
-              <span class="tag-pill">SOP Documentation</span>
-            </div>
-          </div>
-          <div class="card reveal">
-            <h3 style="font-size:20px; padding-bottom:14px; border-bottom:1px solid var(--border-hairline);">Catalog &amp; Listing Growth</h3>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
-              <span class="tag-pill">Marketplace SEO</span>
-              <span class="tag-pill">Title &amp; Attribute Optimization</span>
-              <span class="tag-pill">A+ / Rich Media Structuring</span>
-              <span class="tag-pill">Buy-Box Monitoring</span>
-              <span class="tag-pill">Suppression Troubleshooting</span>
-            </div>
-          </div>
-          <div class="card reveal">
-            <h3 style="font-size:20px; padding-bottom:14px; border-bottom:1px solid var(--border-hairline);">Performance &amp; Analytics</h3>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
-              <span class="tag-pill">Store KPI &amp; Margin Analysis</span>
-              <span class="tag-pill">Conversion Diagnostics</span>
-              <span class="tag-pill">Return Root-Cause Audits</span>
-              <span class="tag-pill">Channel Velocity Reporting</span>
-            </div>
-          </div>
-          <div class="card reveal">
-            <h3 style="font-size:20px; padding-bottom:14px; border-bottom:1px solid var(--border-hairline);">Leadership &amp; Systems</h3>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
-              <span class="tag-pill">Team Supervision</span>
-              <span class="tag-pill">Specialist Onboarding</span>
-              <span class="tag-pill">KPI Scorecards</span>
-              <span class="tag-pill">Escalation Mitigation</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 05. PORTFOLIO CASE STUDIES -->
     <section class="band" id="work">
       <div class="container">
@@ -1099,13 +1044,13 @@
 
   <script>
     const MARKETPLACES = [
-      { name: "Amazon", code: "AMZ", logo: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg", cat: "Global Enterprise", points: ["Seller Central & Catalog Ops", "Account Health & Compliance", "Listing & A+ Optimization"] },
-      { name: "eBay", code: "EBY", logo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg", cat: "High-Velocity Retail", points: ["Multi-SKU Inventory Sync", "Seller Metrics & Policy Ops", "Promoted Listing Structure"] },
-      { name: "Etsy", code: "ETS", logo: "https://upload.wikimedia.org/wikipedia/commons/8/89/Etsy_logo.svg", cat: "Curated Commerce", points: ["Tag & Search Relevance", "Shop Operations & Policy", "Merchandising & Bundling"] },
-      { name: "Walmart", code: "WMT", logo: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Walmart_logo_%282025%29.svg", cat: "Omnichannel Retail", points: ["Catalog Onboarding & WFS", "Listing Quality Score Ops", "Fulfillment SLA Governance"] },
-      { name: "TikTok Shop", code: "TIK", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0a/TikTok_logo.svg", cat: "Social & Live Commerce", points: ["Shop Governance & Setup", "Creator-Ready Catalog Ops", "Fulfillment Compliance"] },
-      { name: "Daraz", code: "DRZ", logo: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Daraz_Logo.png", cat: "South Asia Leader", points: ["Campaign & Flash Sale Ops", "Seller Score Management", "Regional Logistics Sync"] },
-      { name: "Facebook Marketplace", code: "FBM", logo: "https://seeklogo.com/images/M/marketplace-facebook-logo-393151.png", cat: "Local & Meta Commerce", points: ["Catalog Feed Management", "Customer Response Workflows", "Multi-Channel Lead Capture"] }
+      { name: "Amazon", code: "AMZ", logo: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg", cat: "", points: ["Seller Central & Catalog Ops", "Account Health & Compliance", "Listing & A+ Optimization"] },
+      { name: "eBay", code: "EBY", logo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg", cat: "", points: ["Multi-SKU Inventory Sync", "Seller Metrics & Policy Ops", "Promoted Listing Structure"] },
+      { name: "Etsy", code: "ETS", logo: "https://upload.wikimedia.org/wikipedia/commons/8/89/Etsy_logo.svg", cat: "", points: ["Tag & Search Relevance", "Shop Operations & Policy", "Merchandising & Bundling"] },
+      { name: "Walmart", code: "WMT", logo: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Walmart_logo_%282025%29.svg", cat: "", points: ["Catalog Onboarding & WFS", "Listing Quality Score Ops", "Fulfillment SLA Governance"] },
+      { name: "TikTok Shop", code: "TIK", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0a/TikTok_logo.svg", cat: "", points: ["Shop Governance & Setup", "Creator-Ready Catalog Ops", "Fulfillment Compliance"] },
+      { name: "Daraz", code: "DRZ", logo: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Daraz_Logo.png", cat: "", points: ["Campaign & Flash Sale Ops", "Seller Score Management", "Regional Logistics Sync"] },
+      { name: "Facebook Marketplace", code: "FBM", logo: "https://seeklogo.com/images/M/marketplace-facebook-logo-393151.png", cat: "", points: ["Catalog Feed Management", "Customer Response Workflows", "Multi-Channel Lead Capture"] }
     ];
 
     const CASE_STUDIES = [
@@ -1158,7 +1103,7 @@
           <span style="color:var(--text-secondary);">↗</span>
         </div>
         <h3 style="font-size:22px; margin-top:18px;">${mp.name}</h3>
-        <div class="font-mono" style="font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-top:4px;">${mp.cat}</div>
+        ${mp.cat ? '<div class="font-mono" style="font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-top:4px;">' + mp.cat + '</div>' : ''}
         <ul style="list-style:none; margin-top:18px; padding-top:14px; border-top:1px solid var(--border-hairline); display:flex; flex-direction:column; gap:7px; font-size:12px;">
           ${mp.points.map(p => `<li><span style="color:var(--accent);">●</span> ${p}</li>`).join("")}
         </ul>
