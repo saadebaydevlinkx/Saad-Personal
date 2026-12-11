@@ -689,7 +689,14 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .line-inner, .reveal { opacity: 1 !important; transform: none !important; }
     }
-  </style>
+  /* Mobile usability refinements */
+@media(max-width:760px){
+html{scroll-padding-top:88px}.container{padding:0 18px}.nav-wrapper{padding:10px}.navbar{padding:8px 10px;gap:8px;border-radius:22px}.brand{gap:7px;min-width:0}.brand-badge{width:34px;height:34px;flex-basis:34px}.brand-name{display:block;font-size:12px;white-space:nowrap}.nav-actions{gap:6px}.btn-nav-cta{padding:9px 12px;font-size:11px;white-space:nowrap}.mobile-toggle{width:36px;height:36px;flex:0 0 36px}.mobile-drawer{top:62px;left:10px;right:10px;max-height:calc(100dvh - 78px);overflow-y:auto}
+.hero{min-height:auto;padding:112px 0 64px}.hero-grid{gap:28px}.hero-h1{font-size:clamp(2.25rem,10vw,3.2rem);line-height:1.02}.hero-sub{margin-top:18px;font-size:15px}.status-pill{font-size:9px;letter-spacing:.09em;padding:7px 11px;margin-bottom:18px}.hero-ctas{margin-top:24px;display:grid;grid-template-columns:1fr;gap:10px}.hero-ctas .btn-pill{width:100%;min-height:48px}.hero-3d-stage{height:300px;max-width:100%;overflow:hidden}.orbit-ring-outer{width:270px;height:270px}.orbit-ring-inner{width:215px;height:215px}.core-3d{width:min(260px,82vw);height:220px}.core-float-badge{right:-4px;bottom:-12px}.scroll-indicator{display:none}
+section.band{padding:64px 0}.section-head{margin-bottom:30px}.section-title{font-size:clamp(1.75rem,8vw,2.35rem)}.section-desc{font-size:14px}.about-grid,.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;gap:16px}.card{padding:20px;border-radius:20px}.timeline{padding-left:30px;gap:16px}.timeline-dot{left:-30px}.case-featured{grid-template-columns:1fr;gap:18px}.case-visual{height:180px;padding:16px}.resume-box{padding:24px 20px;border-radius:24px;gap:20px}.resume-box .btn-pill{width:100%;min-height:48px}#contact .about-grid{gap:16px}#contactForm .grid-2{grid-template-columns:1fr}.input{font-size:16px;padding:14px 15px}#contactForm button{width:100%;min-height:48px}footer .container{flex-direction:column}.modal-backdrop{padding:10px;align-items:flex-end}.modal-panel{max-height:90dvh;border-radius:24px 24px 16px 16px;padding:24px 20px}}
+@media(max-width:380px){.brand-name{font-size:11px}.btn-nav-cta{padding:8px 10px;font-size:10px}.hero-h1{font-size:2.15rem}.card{padding:17px}}
+@media(hover:none){.card:hover{transform:none}.btn-pill:hover{transform:none}}
+</style>
 </head>
 <body>
 
