@@ -1103,7 +1103,7 @@
       { name: "eBay", code: "EBY", logo: "https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg", cat: "High-Velocity Retail", points: ["Multi-SKU Inventory Sync", "Seller Metrics & Policy Ops", "Promoted Listing Structure"] },
       { name: "Etsy", code: "ETS", logo: "https://upload.wikimedia.org/wikipedia/commons/8/89/Etsy_logo.svg", cat: "Curated Commerce", points: ["Tag & Search Relevance", "Shop Operations & Policy", "Merchandising & Bundling"] },
       { name: "Walmart", code: "WMT", logo: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Walmart_logo_%282025%29.svg", cat: "Omnichannel Retail", points: ["Catalog Onboarding & WFS", "Listing Quality Score Ops", "Fulfillment SLA Governance"] },
-      { name: "TikTok Shop", code: "TIK", logo: "https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg", cat: "Social & Live Commerce", points: ["Shop Governance & Setup", "Creator-Ready Catalog Ops", "Fulfillment Compliance"] },
+      { name: "TikTok Shop", code: "TIK", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0a/TikTok_logo.svg", cat: "Social & Live Commerce", points: ["Shop Governance & Setup", "Creator-Ready Catalog Ops", "Fulfillment Compliance"] },
       { name: "Daraz", code: "DRZ", logo: "https://upload.wikimedia.org/wikipedia/commons/5/5b/Daraz_Logo.png", cat: "South Asia Leader", points: ["Campaign & Flash Sale Ops", "Seller Score Management", "Regional Logistics Sync"] },
       { name: "Facebook Marketplace", code: "FBM", logo: "https://seeklogo.com/images/M/marketplace-facebook-logo-393151.png", cat: "Local & Meta Commerce", points: ["Catalog Feed Management", "Customer Response Workflows", "Multi-Channel Lead Capture"] }
     ];
@@ -1152,7 +1152,7 @@
     mpGrid.innerHTML = MARKETPLACES.map(mp => `
       <article class="card reveal">
         <div style="display:flex; justify-content:space-between; align-items:center; min-height:44px;">
-          <img src="${mp.logo}" alt="${mp.name} logo" loading="lazy" style="display:block; width:auto; max-width:145px; height:42px; object-fit:contain; object-position:left center;" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+          <img src="${mp.logo}" alt="${mp.name} logo" loading="lazy" style="display:block; width:auto; max-width:145px; height:42px; object-fit:contain; object-position:left center; ${mp.name === 'TikTok Shop' ? 'filter:brightness(0) invert(1);' : ''}" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />${mp.name === "TikTok Shop" ? '<span style="color:var(--text-primary);font-weight:700;font-size:19px;margin-left:-8px;">Shop</span>' : ''}
           <span class="mp-brand-fallback" style="display:none; align-items:center; gap:8px; color:var(--text-primary); font-weight:800; font-size:19px; letter-spacing:-0.04em; line-height:1;">${mp.name}</span>
           <span style="color:var(--text-secondary);">↗</span>
         </div>
