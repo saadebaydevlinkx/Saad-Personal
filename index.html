@@ -1154,8 +1154,8 @@
     mpGrid.innerHTML = MARKETPLACES.map(mp => `
       <article class="card reveal">
         <div style="display:flex; justify-content:space-between; align-items:center; min-height:44px;">
-          <img src="${mp.logo}" alt="${mp.name} logo" loading="lazy" style="width:auto; max-width:112px; height:38px; object-fit:contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-          <span class="mp-code font-mono" style="display:none;">${mp.code}</span>
+          <img src="${mp.logo}" alt="${mp.name} logo" loading="lazy" style="display:block; width:auto; max-width:145px; height:42px; object-fit:contain; object-position:left center;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+          <span class="mp-brand-fallback" style="display:none; align-items:center; gap:8px; color:var(--text-primary); font-weight:800; font-size:19px; letter-spacing:-0.04em; line-height:1;">${mp.name}</span>
           <span style="color:var(--text-secondary);">↗</span>
         </div>
         <h3 style="font-size:22px; margin-top:18px;">${mp.name}</h3>
