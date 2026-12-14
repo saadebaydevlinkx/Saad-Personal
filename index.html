@@ -1103,10 +1103,18 @@
     csGrid.innerHTML = CASE_STUDIES.map((cs, idx) => `
       <article class="card reveal ${idx === 0 ? "case-featured" : ""}">
         ${idx === 0 ? `
+        ${idx === 0 ? `
         <div class="case-image-slider" aria-label="eBay Seller Hub screenshots">
           <div class="case-image-track">
             <img src="ebay-seller-hub-case-study-1.jpeg" alt="eBay Seller Hub overview showing store performance metrics" loading="lazy">
             <img src="ebay-seller-hub-case-study-2.jpeg" alt="eBay Seller Hub overview showing sales, orders and listing activity" loading="lazy">
+          </div>
+          <div class="case-slider-dots" aria-hidden="true"><span class="active"></span><span></span></div>
+        </div>` : idx === 1 ? `
+        <div class="case-image-slider" aria-label="Listing optimization case-study screenshots">
+          <div class="case-image-track">
+            <img src="listing-optimization-case-study-1.jpeg" alt="Listing optimization case-study screenshot one" loading="lazy">
+            <img src="listing-optimization-case-study-2.jpeg" alt="Listing optimization case-study screenshot two" loading="lazy">
           </div>
           <div class="case-slider-dots" aria-hidden="true"><span class="active"></span><span></span></div>
         </div>` : ""}
@@ -1132,9 +1140,8 @@
       </article>
     `).join("");
 
-    // Auto-slide every 2 seconds with a horizontal transition.
-    const caseSlider = document.querySelector(".case-image-slider");
-    if (caseSlider) {
+    // Auto-slide each case-study image set every 2 seconds.
+    document.querySelectorAll(".case-image-slider").forEach(caseSlider => {
       const track = caseSlider.querySelector(".case-image-track");
       const dots = caseSlider.querySelectorAll(".case-slider-dots span");
       let slideIndex = 0;
@@ -1143,7 +1150,7 @@
         track.style.transform = `translateX(-${slideIndex * 50}%)`;
         dots.forEach((dot, i) => dot.classList.toggle("active", i === slideIndex));
       }, 2000);
-    }
+    });
 
     // Modal Logic
     const modal = document.getElementById("caseModal");
