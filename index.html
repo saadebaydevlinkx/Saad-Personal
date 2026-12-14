@@ -1230,8 +1230,9 @@
     }, { threshold: 0.15 });
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    // Contact form: prepare an email draft in the visitor's email application.
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
+    // Contact form is optional; the contact section may use direct email links only.
+    const contactForm = document.getElementById("contactForm");
+    if (contactForm) contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const form = e.currentTarget;
       const name = form.elements.name.value.trim();
