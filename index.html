@@ -1100,12 +1100,14 @@
           </div>
           <div class="case-slider-dots" aria-hidden="true"><span class="active"></span><span></span></div>
         </div>` : idx === 1 ? `
-        <div class="case-image-slider" aria-label="Listing optimization case-study screenshot">
-          <div class="case-image-track" style="width:100%;">
-            <img src="listing-optimization-case-study-1.jpeg" alt="Listing optimization case-study screenshot" loading="lazy" style="width:100%;flex-basis:100%;">
+        <div class="case-image-slider" aria-label="Listing optimization case-study screenshots">
+          <div class="case-image-track">
+            <img src="listing-optimization-case-study-1.jpeg" alt="Listing optimization case-study screenshot one" loading="lazy">
+            <img src="listing-optimization-case-study-2.jpeg" alt="Listing optimization case-study screenshot two" loading="lazy">
           </div>
+          <div class="case-slider-dots" aria-hidden="true"><span class="active"></span><span></span></div>
         </div>` : ""}
-        <div class="case-visual">
+        ${idx === 1 ? "" : `<div class="case-visual">
           <div style="display:flex; justify-content:space-between; font-size:10px;" class="font-mono">
             <span style="color:var(--accent);">${cs.pillar.toUpperCase()}</span>
             <span style="color:var(--text-secondary);">0${idx + 1}</span>
@@ -1116,7 +1118,7 @@
               ${cs.platforms.map(p => `<span class="tag-pill" style="padding:3px 10px; font-size:10px;">${p}</span>`).join("")}
             </div>
           </div>
-        </div>
+        </div>`}
         <div>
           <span class="font-mono" style="font-size:11px; color:var(--accent); text-transform:uppercase;">${cs.pillar}</span>
           <h3 style="font-size:24px; margin-top:8px;">${cs.title}</h3>
