@@ -511,6 +511,12 @@
     .section-title { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
     .section-desc { margin-top: 14px; color: var(--text-secondary); font-size: 16px; }
 
+    .case-image-slider{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:16px;margin-bottom:18px;background:#111;border:1px solid var(--border-hairline)}
+    .case-image-track{display:flex;width:200%;height:100%;transition:transform .65s cubic-bezier(.22,.61,.36,1)}
+    .case-image-track img{display:block;width:50%;height:100%;flex:0 0 50%;object-fit:cover}
+    .case-slider-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+    .case-slider-dots span{width:6px;height:6px;border-radius:50%;background:rgba(250,248,245,.45);transition:background .25s}
+    .case-slider-dots span.active{background:var(--accent)}
     /* Grids & Cards */
     .about-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
     @media (min-width: 960px) { .about-grid { grid-template-columns: 1.25fr 0.85fr; } }
@@ -1094,6 +1100,14 @@
     const csGrid = document.getElementById("caseStudyGrid");
     csGrid.innerHTML = CASE_STUDIES.map((cs, idx) => `
       <article class="card reveal ${idx === 0 ? "case-featured" : ""}">
+        ${idx === 0 ? `
+        <div class="case-image-slider" aria-label="eBay Seller Hub screenshots">
+          <div class="case-image-track">
+            <img src="ebay-seller-hub-case-study-1.jpg" alt="eBay Seller Hub overview showing store performance metrics" loading="lazy">
+            <img src="ebay-seller-hub-case-study-2.jpg" alt="eBay Seller Hub overview showing sales, orders and listing activity" loading="lazy">
+          </div>
+          <div class="case-slider-dots" aria-hidden="true"><span class="active"></span><span></span></div>
+        </div>` : ""}
         <div class="case-visual">
           <div style="display:flex; justify-content:space-between; font-size:10px;" class="font-mono">
             <span style="color:var(--accent);">${cs.pillar.toUpperCase()}</span>
@@ -1110,14 +1124,24 @@
           <span class="font-mono" style="font-size:11px; color:var(--accent); text-transform:uppercase;">${cs.pillar}</span>
           <h3 style="font-size:24px; margin-top:8px;">${cs.title}</h3>
           <div class="font-mono" style="font-size:12px; color:var(--text-secondary); margin-top:4px;">${cs.client}</div>
-          <p style="margin-top:12px; font-size:14px; color:var(--text-secondary);">${cs.summary}</p>
-          <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-hairline); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-            <span style="font-size:12px; color:#E4E4E7;">${cs.outcome}</span>
-            <button class="btn-pill btn-ghost" style="padding:8px 16px; font-size:12px;" onclick="openModal(${idx})">Inspect Case Study ↗</button>
-          </div>
+          <p style="margin-top:12px; color:var(--text-secondary); font-size:14px; line-height:1.7;">${cs.summary}</p>
+          <div style="margin-top:20px;"><button class="btn-pill btn-ghost" style="padding:8px 16px; font-size:12px;" onclick="openModal(${idx})">Inspect Case Study ↗</button></div>
         </div>
       </article>
     `).join("");
+
+    // Auto-slide every 2 seconds with a horizontal transition.
+    const caseSlider = document.querySelector(".case-image-slider");
+    if (caseSlider) {
+      const track = caseSlider.querySelector(".case-image-track");
+      const dots = caseSlider.querySelectorAll(".case-slider-dots span");
+      let slideIndex = 0;
+      setInterval(() => {
+        slideIndex = (slideIndex + 1) % 2;
+        track.style.transform = `translateX(-${slideIndex * 50}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === slideIndex));
+      }, 2000);
+    }
 
     // Modal Logic
     const modal = document.getElementById("caseModal");
